@@ -4,6 +4,8 @@
 
 Add SAML support to your Java applications using this library.
 
+3.0.0 Jakarta EE 9 migration
+
 2.8.0 uses xmlsec 2.2.3 which fixes [CVE-2021-40690](https://snyk.io/vuln/SNYK-JAVA-ORGAPACHESANTUARIO-1655558)
 
 Version >= 2.5.0 compatible with java8 / java9. Not compatible with java7
@@ -34,9 +36,9 @@ We rebuilt the toolkit on 2.0.0, so code/settings that you had been using in the
   - [Deploy the java-saml-tookit-jspsample](#deploy-the-java-saml-tookit-jspsample)
 - [Getting started](#getting-started)
   - [Learning the toolkit](#learning-the-toolkit)
-    - [core (com.onelogin:java-saml-core)](#core-comoneloginjava-saml-core)
-    - [toolkit (com.onelogin:java-saml)](#toolkit-comoneloginjava-saml)
-    - [samples (com.onelogin:java-saml-tookit-samples)](#samples-comoneloginjava-saml-tookit-samples)
+    - [core (com.armstrong:java-saml-core)](#core-comoneloginjava-saml-core)
+    - [toolkit (com.armstrong:java-saml)](#toolkit-comoneloginjava-saml)
+    - [samples (com.armstrong:java-saml-tookit-samples)](#samples-comoneloginjava-saml-tookit-samples)
   - [How it works](#how-it-works)
     - [Javadocs](#javadocs)
     - [Settings](#settings)
@@ -132,15 +134,15 @@ The toolkit is hosted at [Sonatype OSSRH (OSS Repository Hosting)](http://centra
 Install it as a maven dependency:
 ```xml
   <dependency>
-      <groupId>com.onelogin</groupId>
+      <groupId>com.armstrong</groupId>
       <artifactId>java-saml</artifactId>
-      <version>2.9.0</version>
+      <version>3.0.0-SNAPSHOT</version>
   </dependency>
 ```
 
 
 ### Dependencies
-java-saml (com.onelogin:java-saml-toolkit) has the following dependencies:
+java-saml (com.armstrong:java-saml-toolkit) has the following dependencies:
 
 *core:*
 * org.apache.santuario:xmlsec
@@ -161,8 +163,8 @@ also the [Java Cryptography Extension (JCE)](https://en.wikipedia.org/wiki/Java_
 *${java.home}/jre/lib/security/*. JDK 9 and later offer the stronger cryptographic algorithms by default.
 
 *toolkit:*
-* com.onelogin:java-saml-core
-* javax.servlet:servlet-api
+* com.armstrong:java-saml-core
+* jakarta.servlet:servlet-api
 
 *maven:*
 * org.apache.maven.plugins:maven-jar-plugin
@@ -198,17 +200,17 @@ Java SAML Toolkit contains different folders (core, toolkit, samples) and some f
 
 Let's start describing them:
 
-#### core (com.onelogin:java-saml-core) ####
+#### core (com.armstrong:java-saml-core) ####
 This folder contains a maven project with the heart of java-saml, classes and methods to handle AuthNRequest, SAMLResponse, LogoutRequest, LogoutResponse and Metadata (low level API). In addition, it contains classes to load the settings of the toolkit and the HttpRequest class, a framework-agnostic representation of an HTTP request.
 
 In the repo, at *src/main/java* you will find the source; at *src/main/resources/schemas*, there are xsd schemas used to validate the SAML messages; at *src/test/java* are the tests for its classes; and at *src/test/resources* can be found different settings, SAML messages and certificates used by the junit tests.
 
 
-#### toolkit (com.onelogin:java-saml) ####
-This folder contains a maven project with the Auth class to handle the low level classes of java-saml-core and the ServletUtils class to handle javax.servlet.http objects, used on the Auth class.
+#### toolkit (com.armstrong:java-saml) ####
+This folder contains a maven project with the Auth class to handle the low level classes of java-saml-core and the ServletUtils class to handle jakarta.servlet.http objects, used on the Auth class.
 In the repo, at *src/main/java* you will find the source and at *src/test/java* the junit tests for the classes Auth and ServletUtils.
 
-#### samples (com.onelogin:java-saml-tookit-samples) ####
+#### samples (com.armstrong:java-saml-tookit-samples) ####
 This folder contains a maven project with a jsp app used to learn how the java-saml toolkit works.
 
 Within the *java-saml-tookit-jspsample/src/main/webapp* folder are several jsp files, each one representing a different endpoint:
@@ -226,8 +228,8 @@ At *java-saml-tookit-jspsample/src/main/resources* folder is the *onelogin.saml.
 
 #### Javadocs
 
-* [toolkit (com.onelogin:java-saml)](https://onelogin.github.io/java-saml/toolkit/index.html)
-* [core (com.onelogin:java-saml-core)](https://onelogin.github.io/java-saml/core/index.html)
+* [toolkit (com.armstrong:java-saml)](https://onelogin.github.io/java-saml/toolkit/index.html)
+* [core (com.armstrong:java-saml-core)](https://onelogin.github.io/java-saml/core/index.html)
 
 #### Settings
 First of all we need to configure the toolkit. The SP's info, the IdP's info, and in some cases, configuration for advanced security issues, such as signatures and encryption.
@@ -488,9 +490,9 @@ Auth auth = new Auth(settings, request, response);
 #### The HttpRequest
 java-saml-core uses HttpRequest class, a framework-agnostic representation of an HTTP request.
 
-java-saml depends on javax.servlet:servlet-api, and the classes Auth and ServletUtils use HttpServletRequest and HttpServletResponse objects.
+java-saml depends on jakarta.servlet:servlet-api, and the classes Auth and ServletUtils use HttpServletRequest and HttpServletResponse objects.
 
-If you want to use anything different than javax.servlet.http, you will need to reimplement Auth and ServletUtils based on that new representation of the HTTP request/responses.
+If you want to use anything different than jakarta.servlet.http, you will need to reimplement Auth and ServletUtils based on that new representation of the HTTP request/responses.
 
 #### Initiate SSO
 In order to send an AuthNRequest to the IdP:
